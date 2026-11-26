@@ -9,7 +9,6 @@ They have
 - 3 show times
 ## The userflow would be 
 - login
-- use without login
 - theatre already selected
 - select date
 - select show
