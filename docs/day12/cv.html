@@ -4,47 +4,35 @@
   <meta charset="UTF-8" />
   <title>Logenthiran Yathurshanan - CV</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, sans-serif; line-height: 1.5; background: #f4f4f4; padding: 20px; }
-    .cv { max-width: 800px; margin: auto; background: #fff; display: grid; grid-template-columns: 240px 1fr; border: 1px solid #ddd; }
-    aside { background: #22303f; color: #fff; padding: 24px; }
-    main { padding: 28px; }
+    body { display: flex; max-width: 800px; margin: auto; font-family: sans-serif; }
+    aside { width: 240px; background: #22303f; color: #fff; padding: 20px; }
+    main { flex: 1; padding: 20px; }
+    img { width: 100px; border-radius: 50%; }
+    h4 { border-bottom: 1px solid; margin: 16px 0 6px; }
     h1 { font-size: 22px; margin-bottom: 4px; }
     h2 { font-size: 15px; text-transform: uppercase; border-bottom: 1px solid #333; margin: 20px 0 10px; }
     h3 { font-size: 13px; text-transform: uppercase; border-bottom: 1px solid #555; margin: 18px 0 8px; }
     ul { padding-left: 16px; font-size: 13px; }
-    .item { margin-bottom: 12px; font-size: 13px; }
     .row { display: flex; justify-content: space-between; font-weight: bold; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
     td, th { border-bottom: 1px solid #ddd; padding: 4px; text-align: left; }
-    .sign { display: flex; justify-content: space-between; margin-top: 40px; font-size: 13px; }
+  
   </style>
 </head>
 <body>
+<aside>
+    <img src="profile.jpg" alt="Photo">
 
-<div class="cv">
-  <aside>
-    <img src="profile.jpg" alt="Photo" width="120" height="120" style="border-radius:50%; display:block; margin:0 auto 15px;" />
+    <h4>Contact</h4>
+    <p>jathucreation@gmail.com<br>+94 0752429899<br>Navatkudah, Batticaloa</p>
 
-    <h3>Contact</h3>
-    <ul>
-      <li>jathucreation@gmail.com</li>
-      <li>+94 0752429899</li>
-      <li>Kanakapillai Road, Navatkudah, Batticaloa</li>
-    </ul>
+    <h4>Personal Particulars</h4>
+    <p>Sri Lankan Tamil<br>Unmarried Male<br>NIC: 962363180v<br>DOB: 23/08/1996</p>
 
-    <h3>Personal Particulars</h3>
-    <ul>
-      <li>Sri Lankan Tamil</li>
-      <li>Unmarried Male</li>
-      <li>NIC: 962363180v</li>
-      <li>DOB: 23/08/1996</li>
-    </ul>
-
-    <h3>Personal Skills</h3>
+    <h4>Personal Skills</h4>
     <ul>
       <li>Video editing</li>
-      <li>Language (English)</li>
+      <li>English</li>
       <li>Time management</li>
       <li>Creativity</li>
       <li>Communication</li>
@@ -52,11 +40,12 @@
     </ul>
   </aside>
 
+
   <main>
     <header>
       <h1>LOGENTHIRAN YATHURSHANAN</h1>
       <strong>IT Technician</strong>
-      <p style="font-size:13px; margin-top:8px;">
+      <p style="font-size:13px;">
         Talented, ambitious, and hard-working individual with experience and skills in Information Technology and visual media.
       </p>
     </header>
@@ -125,6 +114,5 @@
     </section>
   </main>
 </div>
-
 </body>
 </html>
