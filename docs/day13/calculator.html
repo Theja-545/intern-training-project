@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f4f4f9;
+    }
+
+    .calculator {
+      width: 300px;
+      background: #1e1e24;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .display {
+      width: 100%;
+      height: 70px;
+      background: #121216;
+      color: #ffffff;
+      font-size: 2rem;
+      text-align: right;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      height: 55px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      font-weight: 500;
+      background: #2b2b36;
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      background: #3a3a48;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .operator {
+      background: #ff9f1c;
+      color: #121216;
+    }
+
+    .operator:hover {
+      background: #ffb144;
+    }
+
+    .span-two {
+      grid-column: span 2;
+    }
+
+    .span-row-two {
+      grid-row: span 2;
+      height: 100%;
+    }
+
+    .clear {
+      background: #e71d36;
+    }
+
+    .clear:hover {
+      background: #ff334b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="clear span-two" data-action="clear">C</button>
+      <button class="operator" data-operator="/">÷</button>
+      <button class="operator" data-operator="*">×</button>
+
+      <button data-number="7">7</button>
+      <button data-number="8">8</button>
+      <button data-number="9">9</button>
+      <button class="operator" data-operator="-">−</button>
+
+      <button data-number="4">4</button>
+      <button data-number="5">5</button>
+      <button data-number="6">6</button>
+      <button class="operator" data-operator="+">+</button>
+
+      <button data-number="1">1</button>
+      <button data-number="2">2</button>
+      <button data-number="3">3</button>
+      <button class="operator span-row-two" data-action="equals">=</button>
+
+      <button class="span-two" data-number="0">0</button>
+      <button data-number=".">.</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    const buttons = document.querySelector('.buttons');
+
+    let currentInput = '0';
+    let previousInput = '';
+    let operator = null;
+    let shouldResetScreen = false;
+
+    function updateDisplay() {
+      display.textContent = currentInput;
+    }
+
+    function appendNumber(number) {
+      if (currentInput === '0' || shouldResetScreen) {
+        currentInput = number === '.' ? '0.' : number;
+        shouldResetScreen = false;
+      } else {
+        if (number === '.' && currentInput.includes('.')) return;
+        currentInput += number;
+      }
+      updateDisplay();
+    }
+
+    function chooseOperator(op) {
+      if (operator !== null && !shouldResetScreen) calculate();
+      previousInput = currentInput;
+      operator = op;
+      shouldResetScreen = true;
+    }
+
+    function calculate() {
+      if (operator === null || shouldResetScreen) return;
+      const prev = parseFloat(previousInput);
+      const current = parseFloat(currentInput);
+
+      if (operator === '/' && current === 0) {
+        currentInput = 'Error';
+        operator = null;
+        shouldResetScreen = true;
+        updateDisplay();
+        return;
+      }
+
+      const operations = {
+        '+': prev + current,
+        '-': prev - current,
+        '*': prev * current,
+        '/': prev / current
+      };
+
+      // Round to avoid floating-point issues like 0.1 + 0.2 = 0.30000000000000004
+      currentInput = String(Math.round(operations[operator] * 1e10) / 1e10);
+      operator = null;
+      shouldResetScreen = true;
+      updateDisplay();
+    }
+
+    function clear() {
+      currentInput = '0';
+      previousInput = '';
+      operator = null;
+      shouldResetScreen = false;
+      updateDisplay();
+    }
+
+    // Event delegation: one listener handles all button clicks
+    buttons.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+
+      if (btn.dataset.number !== undefined) appendNumber(btn.dataset.number);
+      if (btn.dataset.operator !== undefined) chooseOperator(btn.dataset.operator);
+      if (btn.dataset.action === 'equals') calculate();
+      if (btn.dataset.action === 'clear') clear();
+    });
+  </script>
+
+</body>
+</html>
