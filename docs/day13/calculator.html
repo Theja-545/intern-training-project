@@ -28,19 +28,35 @@
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
     }
 
+    
     .display {
       width: 100%;
-      height: 70px;
+      min-height: 85px;
       background: #121216;
       color: #ffffff;
-      font-size: 2rem;
-      text-align: right;
-      padding: 15px;
+      padding: 12px 15px;
       border-radius: 10px;
       margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .formula-display {
+      font-size: 0.95rem;
+      color: #a0a0b0;
+      min-height: 1.2rem;
+      white-space: nowrap;
+    }
+
+    .current-display {
+      font-size: 2rem;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
+      max-width: 100%;
     }
 
     .buttons {
@@ -99,7 +115,10 @@
 <body>
 
   <div class="calculator">
-    <div class="display" id="display">0</div>
+    <div class="display">
+      <div class="formula-display" id="formula"></div>
+      <div class="current-display" id="display">0</div>
+    </div>
     <div class="buttons">
       <button class="clear span-two" data-action="clear">C</button>
       <button class="operator" data-operator="/">÷</button>
@@ -127,15 +146,29 @@
 
   <script>
     const display = document.getElementById('display');
+    const formulaDisplay = document.getElementById('formula');
     const buttons = document.querySelector('.buttons');
 
     let currentInput = '0';
     let previousInput = '';
     let operator = null;
     let shouldResetScreen = false;
+    const operatorSymbols = {
+      '+': '+',
+      '-': '−',
+      '*': '×',
+      '/': '÷'
+    };
 
-    function updateDisplay() {
+    function updateDisplay(customFormula = null) {
       display.textContent = currentInput;
+      if (customFormula !== null) {
+        formulaDisplay.textContent = customFormula;
+      } else if (operator !== null) {
+        formulaDisplay.textContent = `${previousInput} ${operatorSymbols[operator]}`;
+      } else {
+        formulaDisplay.textContent = '';
+      }
     }
 
     function appendNumber(number) {
@@ -154,18 +187,20 @@
       previousInput = currentInput;
       operator = op;
       shouldResetScreen = true;
+      updateDisplay();
     }
 
     function calculate() {
       if (operator === null || shouldResetScreen) return;
       const prev = parseFloat(previousInput);
       const current = parseFloat(currentInput);
+      const finishedFormula = `${previousInput} ${operatorSymbols[operator]} ${currentInput} =`;
 
       if (operator === '/' && current === 0) {
         currentInput = 'Error';
         operator = null;
         shouldResetScreen = true;
-        updateDisplay();
+        updateDisplay(finishedFormula);
         return;
       }
 
@@ -176,11 +211,10 @@
         '/': prev / current
       };
 
-      // Round to avoid floating-point issues like 0.1 + 0.2 = 0.30000000000000004
       currentInput = String(Math.round(operations[operator] * 1e10) / 1e10);
       operator = null;
       shouldResetScreen = true;
-      updateDisplay();
+      updateDisplay(finishedFormula);
     }
 
     function clear() {
@@ -188,10 +222,10 @@
       previousInput = '';
       operator = null;
       shouldResetScreen = false;
-      updateDisplay();
+      updateDisplay('');3
+
     }
 
-    // Event delegation: one listener handles all button clicks
     buttons.addEventListener('click', (e) => {
       const btn = e.target.closest('button');
       if (!btn) return;
@@ -202,6 +236,5 @@
       if (btn.dataset.action === 'clear') clear();
     });
   </script>
-
 </body>
 </html>
