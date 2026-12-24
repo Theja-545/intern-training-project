@@ -90,51 +90,93 @@
 ### What I expected :Redirect me to the whatsapp chat of the contact person.
 ### What happened:Redirected me to whatsapp to a error message. The number isnt in whatsapp.
 
-## Start you Order button
+## Whatsapp link (all) - open in app
 ### Testcase ID: 014
-### Working: 
-### bug: 
-### What I expected :
-### What happened:
+### Working: fail
+### bug: Open in app redirecting to whatsapp web
+### What I expected : When clicking open in app should redirect to Whatsapp app.
+### What happened: When clicking open in app it redirect to whatsapp web
 
-## Start you Order button
+## Whatsapp link (all) - continue in whatsapp web
 ### Testcase ID: 015
-### Working: 
-### bug: 
-### What I expected :
-### What happened:
+### Working: pass
+### bug: whatsapp number not found
+### What I expected : When clicking continue to whatsapp web , should redirect to whatsapp web
+### What happened: When clicking continue to whatsapp web , should redirect to whatsapp web
 
-## Start you Order button
+## Your next piece starts here - mobile number
 ### Testcase ID: 016
-### Working: 
+### Working: pass
 ### bug: 
-### What I expected :
-### What happened:
+### What I expected : redirect to call.
+### What happened: redirect to call.
 
-## Start you Order button
+## Your next piece starts here - email Id
 ### Testcase ID: 017
-### Working: 
+### Working: pass
 ### bug: 
-### What I expected :
-### What happened:
+### What I expected : redirect to email application
+### What happened:redirect to email application
 
-## Start you Order button
+## google maps - open in maps
 ### Testcase ID: 018
-### Working: 
-bug: 
-What I expected :
-What happened:
+### Working: pass
+### bug: not exact location for shop
+### What I expected : opens kallady location in google maps
+### What happened: opens kallady location in google maps
 
-## Start you Order button
-Testcase ID: 019
-Working: 
-bug: 
-What I expected :
-What happened:
+## google maps - zoom in
+### Testcase ID: 019
+### Working:  pass
+### bug: 
+### What I expected : explore map through the box , ctrl+scroll works
+### What happened:explore map through the box , ctrl+scroll works
 
-## Start you Order button
-Testcase ID: 020
-Working: 
-bug: 
-What I expected :
-What happened:
+## google maps - Ask for our workshop location (Whatsapp)
+### Testcase ID: 020
+### Working: fail
+### bug: The number is not in whatsapp.
+### What I expected :Redirect me to the whatsapp chat of the contact person.
+### What happened:Redirected me to whatsapp to a error message. The number isnt in whatsapp.
+
+## google maps - call now
+### Testcase ID: 020
+### Working: pass
+### bug: 
+### What I expected : redirect to calling application.
+### What happened: redirect to calling application.
+
+## google maps - call now
+### Testcase ID: 021
+### Working: pass
+### bug: 
+### What I expected : 
+### What happened: 
+
+## google maps - call now
+### Testcase ID: 022
+### Working: pass
+### bug: 
+### What I expected : 
+### What happened: 
+
+## google maps - call now
+### Testcase ID: 023
+### Working: pass
+### bug: 
+### What I expected : 
+### What happened: 
+
+## google maps - call now
+### Testcase ID: 024
+### Working: pass
+### bug: 
+### What I expected : 
+### What happened: 
+
+## google maps - call now
+### Testcase ID: 025
+### Working: pass
+### bug: 
+### What I expected : 
+### What happened: 
