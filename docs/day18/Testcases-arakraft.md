@@ -50,45 +50,45 @@ What happened:Redirected me to whatsapp to a error message. The nuimber isnt in 
 
 ## The workshop
 Testcase ID: 008
-Working: pass
+Working: fail
 bug: Image description not visible.
 What I expected :Dispaly workshop images with description.
 What happened:Display images are too big, had go scroll down to get to the image descriptions.
 
-## Start you Order button
+## The workshop - content font size
 Testcase ID: 009
-Working: 
-bug: 
-What I expected :
-What happened:
+Working: fail
+bug: text too small to notice.
+What I expected : noticably big font for suxh small description.
+What happened: text size small, not noticable.
 
-## Start you Order button
+## Our process
 Testcase ID: 010
-Working: 
+Working: pass
 bug: 
-What I expected :
-What happened:
+What I expected : Odering and delivery process explained simply.
+What happened: Ordering and delivery process explained simply.
 
-## Start you Order button
+## Our process - Discuss your ideas
 Testcase ID: 011
-Working: 
-bug: 
-What I expected :
-What happened:
+Working: fail
+bug: The number is not in Whatsapp
+What I expected : Redirect me to the whatsapp chat of the contact person.
+What happened:Redirected me to whatsapp to a error message. The number isnt in whatsapp.
 
-## Start you Order button
+## Your next piece starts here - start on whatsapp
 Testcase ID: 012
-Working: 
-bug: 
-What I expected :
-What happened:
+Working: fail
+bug: The number is not in whatsapp.
+What I expected :Redirect me to the whatsapp chat of the contact person.
+What happened:Redirected me to whatsapp to a error message. The number isnt in whatsapp.
 
-## Start you Order button
+## Your next piece starts here - planning your bulk order
 Testcase ID: 013
-Working: 
-bug: 
-What I expected :
-What happened:
+Working: fail
+bug: The number is not in whatsapp.
+What I expected :Redirect me to the whatsapp chat of the contact person.
+What happened:Redirected me to whatsapp to a error message. The number isnt in whatsapp.
 
 ## Start you Order button
 Testcase ID: 014
