@@ -146,12 +146,12 @@
 ### What I expected : redirect to calling application.
 ### What happened: redirect to calling application.
 
-## google maps - call now
+## Arakraft works logo
 ### Testcase ID: 021
 ### Working: pass
 ### bug: 
-### What I expected : 
-### What happened: 
+### What I expected : Redirect to home
+### What happened:  redirect to home
 
 ## google maps - call now
 ### Testcase ID: 022
@@ -160,23 +160,3 @@
 ### What I expected : 
 ### What happened: 
 
-## google maps - call now
-### Testcase ID: 023
-### Working: pass
-### bug: 
-### What I expected : 
-### What happened: 
-
-## google maps - call now
-### Testcase ID: 024
-### Working: pass
-### bug: 
-### What I expected : 
-### What happened: 
-
-## google maps - call now
-### Testcase ID: 025
-### Working: pass
-### bug: 
-### What I expected : 
-### What happened: 
