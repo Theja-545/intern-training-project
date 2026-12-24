@@ -1,4 +1,4 @@
-# Arakraft tst cases
+# Arakraft test cases
 ## Start you Order button
 ### Testcase ID: 001
 ### Working: fail
