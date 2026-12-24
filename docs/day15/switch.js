@@ -1,5 +1,4 @@
 const readline = require("readline/promises");
-
 const rl = readline.createInterface({
   input: process.stdin,
   output: process.stdout,
@@ -9,7 +8,6 @@ const add = (a, b) => a + b;
 const substract = (a, b) => a - b;
 const multi = (a, b) => a * b;
 const dev = (a, b) => (b != 0 ? a / b : "Error");
-
 async function run() {
   while (true) {
     const operator = await rl.question("Enter your operator (+, -, *, /) or 'exit' to stop: ");
@@ -20,7 +18,7 @@ async function run() {
     }
 
     const n1 = Number(await rl.question("Enter the first number: "));
-    const n2 = Number(await rl.question("Enter number 2: "));
+    const n2 = Number(await rl.question("Enter the second number : "));
     let result;
 
     switch (operator) {
@@ -43,5 +41,4 @@ async function run() {
     console.log("Result:", result);
   }
 }
-
 run();
